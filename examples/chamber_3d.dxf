@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461377.419421296
+2461377.4281944446
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461377.419421296
+2461377.4281944446
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{B8F52F3A-14F8-494D-9E76-CBAAB9F0AAF5}
+{69132907-9C24-4963-9574-FC0763AFF32F}
   9
 $VERSIONGUID
   2
-{DABC7390-EFBB-47DB-938B-444C14EB93F6}
+{D71D490B-CE01-4DB2-B549-59FCF3A8F6DD}
   9
 $EXTNAMES
 290
@@ -8127,7 +8127,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
--23.4
+50.00000000000001
  30
 -48.4
  70
@@ -8193,7 +8193,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
--23.4
+50.00000000000001
  30
 -48.4
  70
@@ -8215,7 +8215,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
--23.4
+50.00000000000001
  30
 -23.4
  70
@@ -8237,7 +8237,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
--23.4
+50.00000000000001
  30
 -23.4
  70
@@ -8507,7 +8507,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
--23.4
+50.00000000000001
  30
 0.0
  70
@@ -8573,7 +8573,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
--23.4
+50.00000000000001
  30
 0.0
  70
@@ -8595,7 +8595,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
--23.4
+50.00000000000001
  30
 3.0
  70
@@ -8617,7 +8617,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
--23.4
+50.00000000000001
  30
 3.0
  70
@@ -10429,7 +10429,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
-3023.4
+2950.0
  30
 -48.4
  70
@@ -10451,7 +10451,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
-3023.4
+2950.0
  30
 -48.4
  70
@@ -10539,7 +10539,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
-3023.4
+2950.0
  30
 -23.4
  70
@@ -10561,7 +10561,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
-3023.4
+2950.0
  30
 -23.4
  70
@@ -10809,7 +10809,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
-3023.4
+2950.0
  30
 0.0
  70
@@ -10831,7 +10831,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
-3023.4
+2950.0
  30
 0.0
  70
@@ -10919,7 +10919,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
-3023.4
+2950.0
  30
 3.0
  70
@@ -10941,7 +10941,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
-3023.4
+2950.0
  30
 3.0
  70
@@ -11165,7 +11165,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1171.6
  30
@@ -11187,7 +11187,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1221.6
  30
@@ -11209,7 +11209,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1221.6
  30
@@ -11231,7 +11231,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1171.6
  30
@@ -11253,7 +11253,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1171.6
  30
@@ -11275,7 +11275,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1171.6
  30
@@ -11297,7 +11297,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1221.6
  30
@@ -11319,7 +11319,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1221.6
  30
@@ -11545,7 +11545,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1171.6
  30
@@ -11567,7 +11567,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1221.6
  30
@@ -11589,7 +11589,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1221.6
  30
@@ -11611,7 +11611,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1171.6
  30
@@ -11633,7 +11633,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1171.6
  30
@@ -11655,7 +11655,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1171.6
  30
@@ -11677,7 +11677,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1221.6
  30
@@ -11699,7 +11699,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1221.6
  30
@@ -11925,7 +11925,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2391.6
  30
@@ -11947,7 +11947,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2441.6
  30
@@ -11969,7 +11969,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2441.6
  30
@@ -11991,7 +11991,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2391.6
  30
@@ -12013,7 +12013,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2391.6
  30
@@ -12035,7 +12035,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2391.6
  30
@@ -12057,7 +12057,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2441.6
  30
@@ -12079,7 +12079,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2441.6
  30
@@ -12305,7 +12305,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2391.6
  30
@@ -12327,7 +12327,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2441.6
  30
@@ -12349,7 +12349,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2441.6
  30
@@ -12371,7 +12371,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2391.6
  30
@@ -12393,7 +12393,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2391.6
  30
@@ -12415,7 +12415,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2391.6
  30
@@ -12437,7 +12437,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2441.6
  30
@@ -12459,7 +12459,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2441.6
  30
@@ -15347,7 +15347,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
--23.4
+50.00000000000001
  30
 2423.4
  70
@@ -15413,7 +15413,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
--23.4
+50.00000000000001
  30
 2423.4
  70
@@ -15435,7 +15435,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
--23.4
+50.00000000000001
  30
 2448.4
  70
@@ -15457,7 +15457,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
--23.4
+50.00000000000001
  30
 2448.4
  70
@@ -15727,7 +15727,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
--23.4
+50.00000000000001
  30
 2397.0
  70
@@ -15793,7 +15793,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
--23.4
+50.00000000000001
  30
 2397.0
  70
@@ -15815,7 +15815,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
--23.4
+50.00000000000001
  30
 2400.0
  70
@@ -15837,7 +15837,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
--23.4
+50.00000000000001
  30
 2400.0
  70
@@ -17649,7 +17649,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
-3023.4
+2950.0
  30
 2423.4
  70
@@ -17671,7 +17671,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
-3023.4
+2950.0
  30
 2423.4
  70
@@ -17759,7 +17759,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
-3023.4
+2950.0
  30
 2448.4
  70
@@ -17781,7 +17781,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
-3023.4
+2950.0
  30
 2448.4
  70
@@ -18029,7 +18029,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
-3023.4
+2950.0
  30
 2397.0
  70
@@ -18051,7 +18051,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
-3023.4
+2950.0
  30
 2397.0
  70
@@ -18139,7 +18139,7 @@ AcDbPolyFaceMeshVertex
  10
 2441.6
  20
-3023.4
+2950.0
  30
 2400.0
  70
@@ -18161,7 +18161,7 @@ AcDbPolyFaceMeshVertex
  10
 2391.6
  20
-3023.4
+2950.0
  30
 2400.0
  70
@@ -18385,7 +18385,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1171.6
  30
@@ -18407,7 +18407,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1221.6
  30
@@ -18429,7 +18429,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1221.6
  30
@@ -18451,7 +18451,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1171.6
  30
@@ -18473,7 +18473,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1171.6
  30
@@ -18495,7 +18495,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1171.6
  30
@@ -18517,7 +18517,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1221.6
  30
@@ -18539,7 +18539,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1221.6
  30
@@ -18765,7 +18765,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1171.6
  30
@@ -18787,7 +18787,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1221.6
  30
@@ -18809,7 +18809,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1221.6
  30
@@ -18831,7 +18831,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1171.6
  30
@@ -18853,7 +18853,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1171.6
  30
@@ -18875,7 +18875,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1171.6
  30
@@ -18897,7 +18897,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 1221.6
  30
@@ -18919,7 +18919,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 1221.6
  30
@@ -19145,7 +19145,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2391.6
  30
@@ -19167,7 +19167,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2441.6
  30
@@ -19189,7 +19189,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2441.6
  30
@@ -19211,7 +19211,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2391.6
  30
@@ -19233,7 +19233,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2391.6
  30
@@ -19255,7 +19255,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2391.6
  30
@@ -19277,7 +19277,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2441.6
  30
@@ -19299,7 +19299,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2441.6
  30
@@ -19525,7 +19525,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2391.6
  30
@@ -19547,7 +19547,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2441.6
  30
@@ -19569,7 +19569,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2441.6
  30
@@ -19591,7 +19591,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2391.6
  30
@@ -19613,7 +19613,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2391.6
  30
@@ -19635,7 +19635,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2391.6
  30
@@ -19657,7 +19657,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
-4023.4
+3950.0
  20
 2441.6
  30
@@ -19679,7 +19679,7 @@ AcDbVertex
 100
 AcDbPolyFaceMeshVertex
  10
--23.4
+50.00000000000001
  20
 2441.6
  30
@@ -21429,7 +21429,7 @@ AcDbPolyFaceMeshVertex
  20
 3023.4
  30
-0.0
+50.0
  70
 192
   0
@@ -21451,7 +21451,7 @@ AcDbPolyFaceMeshVertex
  20
 3048.4
  30
-0.0
+50.0
  70
 192
   0
@@ -21473,7 +21473,7 @@ AcDbPolyFaceMeshVertex
  20
 3048.4
  30
-0.0
+50.0
  70
 192
   0
@@ -21495,7 +21495,7 @@ AcDbPolyFaceMeshVertex
  20
 3023.4
  30
-0.0
+50.0
  70
 192
   0
@@ -21517,7 +21517,7 @@ AcDbPolyFaceMeshVertex
  20
 3023.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -21539,7 +21539,7 @@ AcDbPolyFaceMeshVertex
  20
 3023.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -21561,7 +21561,7 @@ AcDbPolyFaceMeshVertex
  20
 3048.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -21583,7 +21583,7 @@ AcDbPolyFaceMeshVertex
  20
 3048.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -21809,7 +21809,7 @@ AcDbPolyFaceMeshVertex
  20
 2997.0
  30
-0.0
+50.0
  70
 192
   0
@@ -21831,7 +21831,7 @@ AcDbPolyFaceMeshVertex
  20
 3000.0
  30
-0.0
+50.0
  70
 192
   0
@@ -21853,7 +21853,7 @@ AcDbPolyFaceMeshVertex
  20
 3000.0
  30
-0.0
+50.0
  70
 192
   0
@@ -21875,7 +21875,7 @@ AcDbPolyFaceMeshVertex
  20
 2997.0
  30
-0.0
+50.0
  70
 192
   0
@@ -21897,7 +21897,7 @@ AcDbPolyFaceMeshVertex
  20
 2997.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -21919,7 +21919,7 @@ AcDbPolyFaceMeshVertex
  20
 2997.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -21941,7 +21941,7 @@ AcDbPolyFaceMeshVertex
  20
 3000.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -21963,7 +21963,7 @@ AcDbPolyFaceMeshVertex
  20
 3000.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -22189,7 +22189,7 @@ AcDbPolyFaceMeshVertex
  20
 3023.4
  30
-0.0
+50.0
  70
 192
   0
@@ -22211,7 +22211,7 @@ AcDbPolyFaceMeshVertex
  20
 3048.4
  30
-0.0
+50.0
  70
 192
   0
@@ -22233,7 +22233,7 @@ AcDbPolyFaceMeshVertex
  20
 3048.4
  30
-0.0
+50.0
  70
 192
   0
@@ -22255,7 +22255,7 @@ AcDbPolyFaceMeshVertex
  20
 3023.4
  30
-0.0
+50.0
  70
 192
   0
@@ -22277,7 +22277,7 @@ AcDbPolyFaceMeshVertex
  20
 3023.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -22299,7 +22299,7 @@ AcDbPolyFaceMeshVertex
  20
 3023.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -22321,7 +22321,7 @@ AcDbPolyFaceMeshVertex
  20
 3048.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -22343,7 +22343,7 @@ AcDbPolyFaceMeshVertex
  20
 3048.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -22569,7 +22569,7 @@ AcDbPolyFaceMeshVertex
  20
 2997.0
  30
-0.0
+50.0
  70
 192
   0
@@ -22591,7 +22591,7 @@ AcDbPolyFaceMeshVertex
  20
 3000.0
  30
-0.0
+50.0
  70
 192
   0
@@ -22613,7 +22613,7 @@ AcDbPolyFaceMeshVertex
  20
 3000.0
  30
-0.0
+50.0
  70
 192
   0
@@ -22635,7 +22635,7 @@ AcDbPolyFaceMeshVertex
  20
 2997.0
  30
-0.0
+50.0
  70
 192
   0
@@ -22657,7 +22657,7 @@ AcDbPolyFaceMeshVertex
  20
 2997.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -22679,7 +22679,7 @@ AcDbPolyFaceMeshVertex
  20
 2997.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -22701,7 +22701,7 @@ AcDbPolyFaceMeshVertex
  20
 3000.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -22723,7 +22723,7 @@ AcDbPolyFaceMeshVertex
  20
 3000.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -22949,7 +22949,7 @@ AcDbPolyFaceMeshVertex
  20
 3023.4
  30
-0.0
+50.0
  70
 192
   0
@@ -22971,7 +22971,7 @@ AcDbPolyFaceMeshVertex
  20
 3048.4
  30
-0.0
+50.0
  70
 192
   0
@@ -22993,7 +22993,7 @@ AcDbPolyFaceMeshVertex
  20
 3048.4
  30
-0.0
+50.0
  70
 192
   0
@@ -23015,7 +23015,7 @@ AcDbPolyFaceMeshVertex
  20
 3023.4
  30
-0.0
+50.0
  70
 192
   0
@@ -23037,7 +23037,7 @@ AcDbPolyFaceMeshVertex
  20
 3023.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -23059,7 +23059,7 @@ AcDbPolyFaceMeshVertex
  20
 3023.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -23081,7 +23081,7 @@ AcDbPolyFaceMeshVertex
  20
 3048.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -23103,7 +23103,7 @@ AcDbPolyFaceMeshVertex
  20
 3048.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -23329,7 +23329,7 @@ AcDbPolyFaceMeshVertex
  20
 2997.0
  30
-0.0
+50.0
  70
 192
   0
@@ -23351,7 +23351,7 @@ AcDbPolyFaceMeshVertex
  20
 3000.0
  30
-0.0
+50.0
  70
 192
   0
@@ -23373,7 +23373,7 @@ AcDbPolyFaceMeshVertex
  20
 3000.0
  30
-0.0
+50.0
  70
 192
   0
@@ -23395,7 +23395,7 @@ AcDbPolyFaceMeshVertex
  20
 2997.0
  30
-0.0
+50.0
  70
 192
   0
@@ -23417,7 +23417,7 @@ AcDbPolyFaceMeshVertex
  20
 2997.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -23439,7 +23439,7 @@ AcDbPolyFaceMeshVertex
  20
 2997.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -23461,7 +23461,7 @@ AcDbPolyFaceMeshVertex
  20
 3000.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -23483,7 +23483,7 @@ AcDbPolyFaceMeshVertex
  20
 3000.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -26077,7 +26077,7 @@ AcDbPolyFaceMeshVertex
  20
 -48.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -26099,7 +26099,7 @@ AcDbPolyFaceMeshVertex
  20
 -48.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -26121,7 +26121,7 @@ AcDbPolyFaceMeshVertex
  20
 -23.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -26143,7 +26143,7 @@ AcDbPolyFaceMeshVertex
  20
 -23.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -26457,7 +26457,7 @@ AcDbPolyFaceMeshVertex
  20
 0.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -26479,7 +26479,7 @@ AcDbPolyFaceMeshVertex
  20
 0.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -26501,7 +26501,7 @@ AcDbPolyFaceMeshVertex
  20
 3.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -26523,7 +26523,7 @@ AcDbPolyFaceMeshVertex
  20
 3.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -26749,7 +26749,7 @@ AcDbPolyFaceMeshVertex
  20
 -48.4
  30
-0.0
+50.0
  70
 192
   0
@@ -26771,7 +26771,7 @@ AcDbPolyFaceMeshVertex
  20
 -23.4
  30
-0.0
+50.0
  70
 192
   0
@@ -26793,7 +26793,7 @@ AcDbPolyFaceMeshVertex
  20
 -23.4
  30
-0.0
+50.0
  70
 192
   0
@@ -26815,7 +26815,7 @@ AcDbPolyFaceMeshVertex
  20
 -48.4
  30
-0.0
+50.0
  70
 192
   0
@@ -26837,7 +26837,7 @@ AcDbPolyFaceMeshVertex
  20
 -48.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -26859,7 +26859,7 @@ AcDbPolyFaceMeshVertex
  20
 -48.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -26881,7 +26881,7 @@ AcDbPolyFaceMeshVertex
  20
 -23.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -26903,7 +26903,7 @@ AcDbPolyFaceMeshVertex
  20
 -23.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -27129,7 +27129,7 @@ AcDbPolyFaceMeshVertex
  20
 0.0
  30
-0.0
+50.0
  70
 192
   0
@@ -27151,7 +27151,7 @@ AcDbPolyFaceMeshVertex
  20
 3.0
  30
-0.0
+50.0
  70
 192
   0
@@ -27173,7 +27173,7 @@ AcDbPolyFaceMeshVertex
  20
 3.0
  30
-0.0
+50.0
  70
 192
   0
@@ -27195,7 +27195,7 @@ AcDbPolyFaceMeshVertex
  20
 0.0
  30
-0.0
+50.0
  70
 192
   0
@@ -27217,7 +27217,7 @@ AcDbPolyFaceMeshVertex
  20
 0.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -27239,7 +27239,7 @@ AcDbPolyFaceMeshVertex
  20
 0.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -27261,7 +27261,7 @@ AcDbPolyFaceMeshVertex
  20
 3.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -27283,7 +27283,7 @@ AcDbPolyFaceMeshVertex
  20
 3.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -27509,7 +27509,7 @@ AcDbPolyFaceMeshVertex
  20
 -48.4
  30
-0.0
+50.0
  70
 192
   0
@@ -27531,7 +27531,7 @@ AcDbPolyFaceMeshVertex
  20
 -23.4
  30
-0.0
+50.0
  70
 192
   0
@@ -27553,7 +27553,7 @@ AcDbPolyFaceMeshVertex
  20
 -23.4
  30
-0.0
+50.0
  70
 192
   0
@@ -27575,7 +27575,7 @@ AcDbPolyFaceMeshVertex
  20
 -48.4
  30
-0.0
+50.0
  70
 192
   0
@@ -27597,7 +27597,7 @@ AcDbPolyFaceMeshVertex
  20
 -48.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -27619,7 +27619,7 @@ AcDbPolyFaceMeshVertex
  20
 -48.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -27641,7 +27641,7 @@ AcDbPolyFaceMeshVertex
  20
 -23.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -27663,7 +27663,7 @@ AcDbPolyFaceMeshVertex
  20
 -23.4
  30
-2400.0
+2350.0
  70
 192
   0
@@ -27889,7 +27889,7 @@ AcDbPolyFaceMeshVertex
  20
 0.0
  30
-0.0
+50.0
  70
 192
   0
@@ -27911,7 +27911,7 @@ AcDbPolyFaceMeshVertex
  20
 3.0
  30
-0.0
+50.0
  70
 192
   0
@@ -27933,7 +27933,7 @@ AcDbPolyFaceMeshVertex
  20
 3.0
  30
-0.0
+50.0
  70
 192
   0
@@ -27955,7 +27955,7 @@ AcDbPolyFaceMeshVertex
  20
 0.0
  30
-0.0
+50.0
  70
 192
   0
@@ -27977,7 +27977,7 @@ AcDbPolyFaceMeshVertex
  20
 0.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -27999,7 +27999,7 @@ AcDbPolyFaceMeshVertex
  20
 0.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -28021,7 +28021,7 @@ AcDbPolyFaceMeshVertex
  20
 3.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -28043,7 +28043,7 @@ AcDbPolyFaceMeshVertex
  20
 3.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -29409,7 +29409,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-0.0
+50.0
  70
 192
   0
@@ -29431,7 +29431,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-0.0
+50.0
  70
 192
   0
@@ -29453,7 +29453,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-0.0
+50.0
  70
 192
   0
@@ -29475,7 +29475,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-0.0
+50.0
  70
 192
   0
@@ -29497,7 +29497,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -29519,7 +29519,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -29541,7 +29541,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -29563,7 +29563,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -29789,7 +29789,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-0.0
+50.0
  70
 192
   0
@@ -29811,7 +29811,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-0.0
+50.0
  70
 192
   0
@@ -29833,7 +29833,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-0.0
+50.0
  70
 192
   0
@@ -29855,7 +29855,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-0.0
+50.0
  70
 192
   0
@@ -29877,7 +29877,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -29899,7 +29899,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -29921,7 +29921,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -29943,7 +29943,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -30169,7 +30169,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-0.0
+50.0
  70
 192
   0
@@ -30191,7 +30191,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-0.0
+50.0
  70
 192
   0
@@ -30213,7 +30213,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-0.0
+50.0
  70
 192
   0
@@ -30235,7 +30235,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-0.0
+50.0
  70
 192
   0
@@ -30257,7 +30257,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -30279,7 +30279,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -30301,7 +30301,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -30323,7 +30323,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -30549,7 +30549,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-0.0
+50.0
  70
 192
   0
@@ -30571,7 +30571,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-0.0
+50.0
  70
 192
   0
@@ -30593,7 +30593,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-0.0
+50.0
  70
 192
   0
@@ -30615,7 +30615,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-0.0
+50.0
  70
 192
   0
@@ -30637,7 +30637,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -30659,7 +30659,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -30681,7 +30681,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -30703,7 +30703,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -32069,7 +32069,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-0.0
+50.0
  70
 192
   0
@@ -32091,7 +32091,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-0.0
+50.0
  70
 192
   0
@@ -32113,7 +32113,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-0.0
+50.0
  70
 192
   0
@@ -32135,7 +32135,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-0.0
+50.0
  70
 192
   0
@@ -32157,7 +32157,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -32179,7 +32179,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -32201,7 +32201,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -32223,7 +32223,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -32449,7 +32449,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-0.0
+50.0
  70
 192
   0
@@ -32471,7 +32471,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-0.0
+50.0
  70
 192
   0
@@ -32493,7 +32493,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-0.0
+50.0
  70
 192
   0
@@ -32515,7 +32515,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-0.0
+50.0
  70
 192
   0
@@ -32537,7 +32537,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -32559,7 +32559,7 @@ AcDbPolyFaceMeshVertex
  20
 1195.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -32581,7 +32581,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -32603,7 +32603,7 @@ AcDbPolyFaceMeshVertex
  20
 1245.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -32829,7 +32829,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-0.0
+50.0
  70
 192
   0
@@ -32851,7 +32851,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-0.0
+50.0
  70
 192
   0
@@ -32873,7 +32873,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-0.0
+50.0
  70
 192
   0
@@ -32895,7 +32895,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-0.0
+50.0
  70
 192
   0
@@ -32917,7 +32917,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -32939,7 +32939,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -32961,7 +32961,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -32983,7 +32983,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -33209,7 +33209,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-0.0
+50.0
  70
 192
   0
@@ -33231,7 +33231,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-0.0
+50.0
  70
 192
   0
@@ -33253,7 +33253,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-0.0
+50.0
  70
 192
   0
@@ -33275,7 +33275,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-0.0
+50.0
  70
 192
   0
@@ -33297,7 +33297,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -33319,7 +33319,7 @@ AcDbPolyFaceMeshVertex
  20
 2415.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -33341,7 +33341,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -33363,7 +33363,7 @@ AcDbPolyFaceMeshVertex
  20
 2465.0
  30
-2400.0
+2350.0
  70
 192
   0
@@ -52887,7 +52887,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-02T10:03:58.015881+00:00
+1.4.5 @ 2026-12-02T10:16:36.070366+00:00
   0
 VISUALSTYLE
   5
@@ -53599,7 +53599,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-02T10:03:58.097432+00:00
+1.4.5 @ 2026-12-02T10:16:36.161167+00:00
   0
 ENDSEC
   0
