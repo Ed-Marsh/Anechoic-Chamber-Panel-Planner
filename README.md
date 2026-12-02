@@ -120,9 +120,9 @@ A config that cannot be built (a door that does not fit, a negative size, ...) g
 | `hat_flat.end_clearance` | Length trimmed off each end of every seam piece. |
 | `hat_flat.screw_pitch` | Fastener spacing, used for the fastener estimate. |
 | `hat_flat.draw_in_3d` | Set `false` to leave hat & flat out of the 3D model (default `true`). |
-| `corner_joints` | `true` adds corner cove (a 90 degree connector, not hat & flat) along the 4 floor edges, 4 ceiling edges and 4 vertical corners. It gets its own BOM lines and `cove_cutlist.csv`. |
-| `corner_cove.leg` | Leg size of the corner cove, both legs (default 50). Stock length, end clearance, thickness (`hat_flat.flat_thickness`) and fastener pitch are taken from `hat_flat`; fasteners are estimated at 2 per pitch interval. |
-| `corner_cove.draw_in_3d` | Draw the corner cove in the 3D model (default `false`). Assembled view only, drawn on the internal corners. |
+| `corner_joints` | `true` adds corner cove (a 90 degree connector, not hat & flat) on the 4 floor edges, 4 ceiling edges and 4 vertical corners. Every edge takes a pair, one piece inside and one outside, with the panels held in the gap and bolted through. Inside pieces are cut to the internal size, outside pieces to the external size. It gets its own BOM lines and `cove_cutlist.csv`. |
+| `corner_cove.leg` | Leg size of the corner cove, both legs (default 50). Stock length, end clearance, thickness (`hat_flat.flat_thickness`) and fastener pitch are taken from `hat_flat`; bolts are estimated at 2 per pitch interval along the inside run (each bolt goes through an inside and an outside piece). |
+| `corner_cove.draw_in_3d` | Draw the corner cove in the 3D model (default `false`). Assembled view only; both the inside and outside pieces are drawn. |
 | `stagger` | Row offset as a fraction of sheet length. `0.5` = half-sheet running bond, `0` = straight grid. |
 | `kerf` | Saw kerf allowance used when nesting cut pieces and cutting bars. |
 | `min_panel` | Minimum piece size in mm, default `0` (off). When set, the leftover strip at the end of a row, and at the top of a surface, is not allowed to be narrower than this: the joint is moved so the end piece is exactly this size and the neighbouring panel is cut down to suit (e.g. 2440 + 387 becomes 2327 + 500 with `min_panel: 500`). Must be no more than half the shorter sheet side. Pieces still under the minimum because of the door cut-out are reported as warnings. |
@@ -160,7 +160,7 @@ Plan view: **x** runs west to east along the chamber length, **y** south to nort
 - "Hat & flat diameter" is modelled as a profile **width and depth** for the hat and a width for the flat.
 - In the 3D model the **hat sits on the outside face** and the **flat on the inside face** of each seam.
 - The door is a plain opening: no frame, lintel or threshold, and no hat & flat around its perimeter.
-- Corner cove is only counted if `corner_joints` is enabled. Its run lengths use the same edge lengths as before (floor edges at the external floor size, verticals at the internal height).
+- Corner cove is only counted if `corner_joints` is enabled. Corner pieces are not trimmed for each other where they meet, and the panel layout is not changed to allow for the cove.
 - The offcut nesting is a simple shelf-packing heuristic. It gives a workable sheet count, not a guaranteed optimum.
 - With `stagger`, a row can end in a narrow sliver depending on the dimensions. Set `min_panel` to have the ends re-cut, or check the cut list for very small pieces.
 - `min_panel` only re-cuts row and column ends. A piece made narrow by the door cut-out (the strip above a door, a thin piece beside it, or a row joint landing close to the door head) cannot be fixed that way and is listed as a warning in `summary.txt`, the GUI summary tab and the status bar. Balancing turns one full sheet into a cut piece, so the sheet count can occasionally rise.

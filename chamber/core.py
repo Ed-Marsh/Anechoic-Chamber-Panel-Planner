@@ -492,16 +492,25 @@ def compute_plan(m):
     hatflat_rows = [[lab, surf, round(ln, 1), 1, 1, bar_of[lab]] for lab, surf, ln in pieces]
     bar_offcuts = [round(b["left"], 0) for b in bars]
 
-    # ---- corner cove: the 90 degree connector on the 12 edges, in place of hat & flat
+    # ---- corner cove: the 90 degree connector on the 12 edges, in place of hat & flat.
+    # Each edge has a pair, one piece inside and one outside, with the panels held in the
+    # gap between them and bolted through. Inside runs are the internal size, outside
+    # runs the external size.
     cove_runs = []
+    inside_run = 0.0
     if cfg["corner_joints"]:
-        Lf = m["surfaces"]["floor"]["w"]
-        Wf = m["surfaces"]["floor"]["h"]
-        for lab, ln in (("FLR-EDGE-N", Lf), ("FLR-EDGE-S", Lf), ("FLR-EDGE-E", Wf), ("FLR-EDGE-W", Wf),
-                        ("CLG-EDGE-N", Lf), ("CLG-EDGE-S", Lf), ("CLG-EDGE-E", Wf), ("CLG-EDGE-W", Wf)):
-            cove_runs.append((lab, "corner", ln))
-        for lab in ("VERT-NE", "VERT-NW", "VERT-SE", "VERT-SW"):
-            cove_runs.append((lab, "corner", m["H"]))
+        t = m["t"]
+        Li, Wi, Hi = m["L"], m["W"], m["H"]
+        Le = Li + t["west"] + t["east"]
+        We = Wi + t["south"] + t["north"]
+        He = Hi + t["floor"] + t["ceiling"]
+        edges = [(f"{s}-EDGE-{d}", Li if d in "NS" else Wi, Le if d in "NS" else We)
+                 for s in ("FLR", "CLG") for d in "NSEW"]
+        edges += [(f"VERT-{d}", Hi, He) for d in ("NE", "NW", "SE", "SW")]
+        for lab, inner, outer in edges:
+            cove_runs.append((lab + "-IN", "corner", inner))
+            cove_runs.append((lab + "-OUT", "corner", outer))
+            inside_run += inner
     cove_pieces, cove_bars, cove_bar_of = pack_bars(cove_runs)
     total_cove = sum(p[2] for p in cove_pieces)
     cove_rows = [[lab, round(ln, 1), cove_bar_of[lab]] for lab, _, ln in cove_pieces]
@@ -512,7 +521,8 @@ def compute_plan(m):
     total_sheets = len(sheets) + full_count
     screws = math.ceil(total_hf / hf["screw_pitch"]) * 4 if hf["screw_pitch"] else 0
     sx, sy = m["sheet"]
-    cove_screws = (math.ceil(total_cove / hf["screw_pitch"]) * 2
+    # a bolt goes through the inside and outside piece together: 2 per pitch interval per edge
+    cove_screws = (math.ceil(inside_run / hf["screw_pitch"]) * 2
                    if hf["screw_pitch"] and cove_pieces else 0)
     bom = [
         ("Hardboard panel, steel-clad both faces", f"{sx} x {sy} mm", "per surface thickness", total_sheets, "sheets"),
@@ -526,9 +536,11 @@ def compute_plan(m):
     if cove_pieces:
         leg = cfg["corner_cove"]["leg"]
         bom += [
-            ("Corner cove (90 degree connector)", f"{leg:g} x {leg:g} leg", f"{stock} mm stock", len(cove_bars), "bars"),
-            ("Corner cove total run", "", "", round(total_cove / 1000, 2), "m"),
-            ("Fasteners, corner cove (est. 2 per pitch interval)", f"pitch {hf['screw_pitch']} mm", "", cove_screws, "pcs"),
+            ("Corner cove (90 degree connector), inside + outside", f"{leg:g} x {leg:g} leg", f"{stock} mm stock",
+             len(cove_bars), "bars"),
+            ("Corner cove total run (inside + outside)", "", "", round(total_cove / 1000, 2), "m"),
+            ("Bolts, corner cove (est. 2 per pitch interval, through inside + outside)",
+             f"pitch {hf['screw_pitch']} mm", "", cove_screws, "pcs"),
         ]
     thickness_rows = [(n, m["board_t"][n], round(m["t"][n], 2)) for n in SURFACES]
 
@@ -623,32 +635,45 @@ def solids(m, explode=0.0):
 
 
 def cove_solids(m):
-    """The 90 degree corner cove as two boxes (an L section) along each of the 12
-    internal edges. Only meaningful assembled: an exploded chamber has no edges."""
-    L, W, H = m["L"], m["W"], m["H"]
+    """The 90 degree corner cove as two boxes (an L section) per piece, a pair on each
+    of the 12 edges: one inside the chamber and one outside, with the panels between.
+    Only meaningful assembled: an exploded chamber has no edges."""
+    t, L, W, H = m["t"], m["L"], m["W"], m["H"]
     leg = m["cfg"]["corner_cove"]["leg"]
     ft = m["cfg"]["hat_flat"]["flat_thickness"]
     out = []
 
-    def edge(axis, pos, inward, length):
-        """pos = the two fixed coordinates, inward = their +1/-1 directions into the
-        chamber, the run is along `axis` from 0 to length."""
+    def edge(axis, pos, dirs, run, along):
+        """pos = the two fixed coordinates, dirs = their +1/-1 directions away from the
+        panels (the way the thickness builds up), run = (start, end) along `axis`,
+        along = +1 if a leg runs along its face in the same direction (inside, towards
+        the room) or -1 if it runs back the other way (outside, over the panel)."""
         others = [i for i in range(3) if i != axis]
-        for a, b in ((leg, ft), (ft, leg)):
+        for j in (0, 1):     # leg j lies on the face perpendicular to axis others[1-j]
             lo, hi = [0.0] * 3, [0.0] * 3
-            lo[axis], hi[axis] = 0.0, length
-            for i, p, d, ext in zip(others, pos, inward, (a, b)):
-                lo[i], hi[i] = sorted((p, p + d * ext))
+            lo[axis], hi[axis] = run
+            for i, p, d in zip(others, pos, dirs):
+                ext, sign = (leg, along * d) if i == others[j] else (ft, d)
+                lo[i], hi[i] = sorted((p, p + sign * ext))
             out.append(("COVE", "corner", tuple(lo + hi)))
 
-    for z, dz in ((0, 1), (H, -1)):
-        for y, dy in ((0, 1), (W, -1)):
-            edge(0, (y, z), (dy, dz), L)
-        for x, dx in ((0, 1), (L, -1)):
-            edge(1, (x, z), (dx, dz), W)
-    for x, dx in ((0, 1), (L, -1)):
-        for y, dy in ((0, 1), (W, -1)):
-            edge(2, (x, y), (dx, dy), H)
+    # (inside, outside): the corner coordinate and which way is away from the panels
+    xs = {"in": ((0, 1), (L, -1)), "out": ((-t["west"], -1), (L + t["east"], 1))}
+    ys = {"in": ((0, 1), (W, -1)), "out": ((-t["south"], -1), (W + t["north"], 1))}
+    zs = {"in": ((0, 1), (H, -1)), "out": ((-t["floor"], -1), (H + t["ceiling"], 1))}
+    runs = {"in": ((0, L), (0, W), (0, H)),
+            "out": ((-t["west"], L + t["east"]), (-t["south"], W + t["north"]),
+                    (-t["floor"], H + t["ceiling"]))}
+    for side, along in (("in", 1), ("out", -1)):
+        rx, ry, rz = runs[side]
+        for z, dz in zs[side]:
+            for y, dy in ys[side]:
+                edge(0, (y, z), (dy, dz), rx, along)
+            for x, dx in xs[side]:
+                edge(1, (x, z), (dx, dz), ry, along)
+        for x, dx in xs[side]:
+            for y, dy in ys[side]:
+                edge(2, (x, y), (dx, dy), rz, along)
     return out
 
 
