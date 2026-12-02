@@ -53,10 +53,12 @@ FORM = [
         ("hat_flat.stock_length", "Stock length", "mm", "num"),
         ("hat_flat.end_clearance", "End clearance", "mm", "num"),
         ("hat_flat.screw_pitch", "Screw pitch (0 = none)", "mm", "num"),
-        ("hat_flat.draw_in_3d", "Draw hat & flat in 3D", "", "bool"),
+    ]),
+    ("Corner cove (90 degree connector; stock length, thickness and fasteners as hat & flat)", [
+        ("corner_cove.leg", "Leg size", "mm", "num"),
+        ("corner_cove.end_trim", "End trim for corner cap (blank = leg size)", "mm", "opt"),
     ]),
     ("Layout", [
-        ("corner_joints", "Hat & flat on corners and edges", "", "bool"),
         ("stagger", "Stagger (fraction of sheet)", "", "num"),
         ("kerf", "Saw kerf", "mm", "num"),
         ("min_panel", "Minimum panel size (0 = off)", "mm", "num"),
@@ -74,6 +76,7 @@ FORM = [
 EXPORT_ITEMS = [
     ("panel_cutlist", "Panel cut list (CSV)", [("CSV", "*.csv")]),
     ("hatflat_cutlist", "Hat & flat cut list (CSV)", [("CSV", "*.csv")]),
+    ("cove_cutlist", "Corner cove cut list (CSV)", [("CSV", "*.csv")]),
     ("bom", "Bill of materials (CSV)", [("CSV", "*.csv")]),
     ("summary", "Summary (text)", [("Text", "*.txt")]),
     ("dxf_2d", "2D drawing (DXF)", [("DXF", "*.dxf")]),
@@ -332,6 +335,7 @@ class ChamberApp(tk.Tk):
         self._build_summary_tab(nb)
         self._build_cutlist_tab(nb)
         self._build_hatflat_tab(nb)
+        self._build_cove_tab(nb)
         self._build_2d_tab(nb)
 
     # ---- 3D tab ------------------------------------------------------
@@ -356,7 +360,10 @@ class ChamberApp(tk.Tk):
         self.hf_var = tk.BooleanVar(value=True)
         self.hf_check = ttk.Checkbutton(shown, text="Hat & flat", variable=self.hf_var,
                                         command=self.schedule_redraw3d)
-        self.hf_check.pack(side="left", padx=(6, 12))
+        self.hf_check.pack(side="left", padx=(6, 6))
+        self.cove_var = tk.BooleanVar(value=True)
+        ttk.Checkbutton(shown, text="Corner cove", variable=self.cove_var,
+                        command=self.schedule_redraw3d).pack(side="left", padx=(0, 12))
         self.surface_vars = {}
         for n in core.SURFACES:
             v = tk.BooleanVar(value=True)
@@ -397,7 +404,7 @@ class ChamberApp(tk.Tk):
         explode = round(self.explode_var.get())
         self.explode_label.config(text=f"{explode} mm")
         hidden = {n for n, v in self.surface_vars.items() if not v.get()}
-        render.draw_chamber(ax, self.model, explode, hidden, self.hf_var.get(),
+        render.draw_chamber(ax, self.model, explode, hidden, self.hf_var.get(), self.cove_var.get(),
                             merged=True, margin=100, zoom=self.zoom)
         ax.view_init(elev, azim)
         self.canvas3d.draw_idle()
@@ -449,6 +456,17 @@ class ChamberApp(tk.Tk):
         self.hf_footer = ttk.Label(tab, padding=(0, 6, 0, 0), justify="left", wraplength=800)
         self.hf_footer.grid(row=1, column=0, sticky="w")
 
+    def _build_cove_tab(self, nb):
+        tab = ttk.Frame(nb, padding=6)
+        nb.add(tab, text="Corner cove cut list")
+        tab.rowconfigure(0, weight=1)
+        tab.columnconfigure(0, weight=1)
+        cols = [(c, c, 110, "w" if c == "joint" else "e") for c in core.COVE_COLS]
+        f, self.cove_tree = make_table(tab, cols)
+        f.grid(sticky="nsew")
+        self.cove_footer = ttk.Label(tab, padding=(0, 6, 0, 0), justify="left", wraplength=800)
+        self.cove_footer.grid(row=1, column=0, sticky="w")
+
     def _build_2d_tab(self, nb):
         tab = ttk.Frame(nb)
         nb.add(tab, text="Surface layout")
@@ -487,6 +505,9 @@ class ChamberApp(tk.Tk):
                 ("Hat & flat run", f"{plan['total_hf'] / 1000:.2f} m each"),
                 ("Hat & flat stock", f"{plan['bar_count']} x {plan['stock']} mm bars each"),
                 ("Fasteners (est.)", plan["fasteners"])]
+        rows += [("Corner cove run", f"{plan['total_cove'] / 1000:.2f} m (inside + outside)"),
+                 ("Corner cove stock", f"{plan['cove_bar_count']} x {plan['stock']} mm bars"),
+                 ("Corner cove bolts (est.)", plan["cove_fasteners"])]
         rows += [("Warning", w) for w in plan["warnings"]]
         fill_table(self.summary_tree, rows)
         fill_table(self.bom_tree, plan["bom"])
@@ -496,13 +517,15 @@ class ChamberApp(tk.Tk):
         self.hf_footer.config(
             text=f"Stock bars needed (each of hat AND flat): {plan['bar_count']} x {plan['stock']} mm\n"
                  "Offcut per bar (mm): " + ", ".join(f"{o:g}" for o in plan["bar_offcuts"]))
+        fill_table(self.cove_tree, plan["cove_rows"])
+        self.cove_footer.config(
+            text=f"Stock bars needed (inside + outside): {plan['cove_bar_count']} x {plan['stock']} mm\n"
+                 "Offcut per bar (mm): " + ", ".join(f"{o:g}" for o in plan["cove_offcuts"]))
         # explode slider follows the config's explode_mm
         top = max(float(cfg["explode_mm"]), 1.0)
         self.explode_scale.config(to=top)
         if self.explode_var.get() > top:
             self.explode_var.set(top)
-        draws_hf = cfg["hat_flat"]["draw_in_3d"]
-        self.hf_check.state(["!disabled"] if draws_hf else ["disabled"])
         self.redraw3d()
         self.redraw2d()
 
@@ -715,7 +738,8 @@ class ChamberApp(tk.Tk):
             return
         self.remember_folder(folder)
         files = [os.path.basename(p) for p in res["paths"].values() if p] + \
-                [exporters.FILES[k] for k in ("panel_cutlist", "hatflat_cutlist", "bom", "summary")]
+                [exporters.FILES[k] for k in ("panel_cutlist", "hatflat_cutlist", "bom", "summary")] + \
+                [exporters.FILES["cove_cutlist"]]
         self.set_status(f"Exported to {folder}")
         messagebox.showinfo(APP_NAME, f"Wrote {len(files)} files to\n{folder}")
 
@@ -735,6 +759,8 @@ class ChamberApp(tk.Tk):
                 exporters.write_panel_cutlist(plan, path)
             elif key == "hatflat_cutlist":
                 exporters.write_hatflat_cutlist(plan, path)
+            elif key == "cove_cutlist":
+                exporters.write_cove_cutlist(plan, path)
             elif key == "bom":
                 exporters.write_bom(plan, path)
             elif key == "summary":

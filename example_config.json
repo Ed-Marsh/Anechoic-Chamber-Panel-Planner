@@ -19,7 +19,6 @@
     "end_clearance": 0,
     "screw_pitch": 150
   },
-  "corner_joints": false,
   "stagger": 0.5,
   "kerf": 3,
   "door": {

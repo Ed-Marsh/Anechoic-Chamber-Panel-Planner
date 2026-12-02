@@ -17,7 +17,7 @@ import dxfutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GOLDEN = os.path.join(ROOT, "tests", "golden")
 CRLF, LF = b"\r\n", b"\n"
-TEXT_FILES = ["bom.csv", "panel_cutlist.csv", "hatflat_cutlist.csv", "summary.txt"]
+TEXT_FILES = ["bom.csv", "panel_cutlist.csv", "hatflat_cutlist.csv", "cove_cutlist.csv", "summary.txt"]
 
 
 @pytest.fixture(scope="module")
@@ -43,8 +43,8 @@ def test_stdout_summary_identical(cli_run):
     _, stdout = cli_run
     with open(os.path.join(GOLDEN, "stdout_summary.txt"), newline="") as f:
         want = f.read().splitlines()
-    assert stdout.splitlines()[:5] == want
-    tail = [ln.split(":")[0] for ln in stdout.splitlines()[5:]]
+    assert stdout.splitlines()[:6] == want
+    tail = [ln.split(":")[0] for ln in stdout.splitlines()[6:]]
     assert tail == ["DXF", "3D DXF", "3D DXF (exploded)", "Preview"]
 
 
@@ -62,3 +62,4 @@ def test_golden_numbers(cli_run):
     assert "External : 4046.8 x 3046.8 x 2446.8 mm" in stdout
     assert "4 full + 26 cut pieces from 18 sheets = 22 sheets" in stdout
     assert "46.72 m each, 20 x 3000 mm bars each" in stdout
+    assert "Corner cove: 73.36 m, 32 x 3000 mm bars" in stdout

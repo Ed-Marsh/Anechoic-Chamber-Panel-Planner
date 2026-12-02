@@ -8,13 +8,14 @@ import os
 
 import ezdxf
 
-from chamber.core import (HATFLAT_COLS, BOM_COLS, PANEL_COLS, SURFACES, box_faces,
+from chamber.core import (COVE_COLS, HATFLAT_COLS, BOM_COLS, PANEL_COLS, SURFACES, box_faces,
                           compute_plan, solids)
 
 # Output file names, shared by export_all and the GUI's single-item export.
 FILES = {
     "panel_cutlist": "panel_cutlist.csv",
     "hatflat_cutlist": "hatflat_cutlist.csv",
+    "cove_cutlist": "cove_cutlist.csv",
     "bom": "bom.csv",
     "summary": "summary.txt",
     "dxf_2d": "chamber.dxf",
@@ -42,6 +43,17 @@ def write_hatflat_cutlist(plan, path):
         wr.writerow(["Stock bars needed (each of hat AND flat)", plan["bar_count"],
                      f"x {plan['stock']} mm"])
         wr.writerow(["Offcut per bar (mm)"] + plan["bar_offcuts"])
+    return path
+
+
+def write_cove_cutlist(plan, path):
+    with open(path, "w", newline="") as f:
+        wr = csv.writer(f)
+        wr.writerow(COVE_COLS)
+        wr.writerows(plan["cove_rows"])
+        wr.writerow([])
+        wr.writerow(["Stock bars needed", plan["cove_bar_count"], f"x {plan['stock']} mm"])
+        wr.writerow(["Offcut per bar (mm)"] + plan["cove_offcuts"])
     return path
 
 
@@ -144,6 +156,8 @@ def draw3d(m, outdir, explode=0.0, name=FILES["dxf_3d"]):
     doc.layers.add("HAT", color=30)
     doc.layers.add("FLAT", color=8)
     for layer, label, b in solids(m, explode):
+        if layer not in doc.layers:
+            doc.layers.add(layer, color=4)
         pf = msp.add_polyface(dxfattribs={"layer": layer})
         pf.append_faces(box_faces(b))
         pf.optimize()
@@ -182,6 +196,7 @@ def export_all(m, outdir, plan=None):
     join = lambda key: os.path.join(outdir, FILES[key])
     write_panel_cutlist(plan, join("panel_cutlist"))
     write_hatflat_cutlist(plan, join("hatflat_cutlist"))
+    write_cove_cutlist(plan, join("cove_cutlist"))
     write_bom(plan, join("bom"))
     write_summary(plan, join("summary"))
     paths = {

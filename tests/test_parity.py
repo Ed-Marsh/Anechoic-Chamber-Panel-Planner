@@ -51,7 +51,7 @@ def test_cli_prints_the_summary_then_the_paths(tmp_path, capsys):
     cli.main([os.path.join(ROOT, "example_config.json"), "-o", str(tmp_path)])
     lines = capsys.readouterr().out.splitlines()
     assert lines[0] == "Internal : 4000 x 3000 x 2400 mm"
-    assert [ln.split(":")[0] for ln in lines[5:]] == ["DXF", "3D DXF", "3D DXF (exploded)", "Preview"]
+    assert [ln.split(":")[0] for ln in lines[6:]] == ["DXF", "3D DXF", "3D DXF (exploded)", "Preview"]
 
 
 def test_merged_3d_drawing_is_not_clipped_so_zooming_in_keeps_the_whole_chamber():

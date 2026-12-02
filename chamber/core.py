@@ -27,7 +27,6 @@ EXAMPLE = {
         "hat_width": 50, "hat_depth": 25, "flat_width": 50,
         "stock_length": 3000, "end_clearance": 0, "screw_pitch": 150
     },
-    "corner_joints": False,
     "stagger": 0.5,
     "kerf": 3,
     "door": {"wall": "south", "offset": 1000, "width": 900, "height": 2000}
@@ -46,9 +45,9 @@ DEFAULTS = {
     "thickness_override": {},
     "hat_flat": {
         "hat_width": 50, "hat_depth": 25, "flat_width": 50, "flat_thickness": 3,
-        "stock_length": 3000, "end_clearance": 0, "screw_pitch": 0, "draw_in_3d": True,
+        "stock_length": 3000, "end_clearance": 0, "screw_pitch": 0,
     },
-    "corner_joints": False,
+    "corner_cove": {"leg": 50, "end_trim": None},   # end_trim None = the leg size
     "stagger": 0.5,
     "kerf": 3,
     "min_panel": 0,
@@ -111,12 +110,13 @@ def validate_config(raw):
     for key in ("internal", "sheet", "hat_flat"):
         sec = section(key)
         for k, default in DEFAULTS[key].items():
-            if key == "hat_flat" and k == "draw_in_3d":
-                continue
             if key == "hat_flat" and k in ("end_clearance", "screw_pitch"):
                 number(f"{key}.{k}", sec.get(k), 0)
             else:
                 number(f"{key}.{k}", sec.get(k), 0, strict=True)
+    number("corner_cove.leg", section("corner_cove").get("leg"), 0, strict=True, label="Corner cove leg")
+    if section("corner_cove").get("end_trim") is not None:
+        number("corner_cove.end_trim", cfg["corner_cove"]["end_trim"], 0, label="Corner cove end trim")
     number("board_thickness", cfg["board_thickness"], 0, strict=True)
     number("steel_thickness", cfg["steel_thickness"], 0)
     number("stagger", cfg["stagger"], 0)
@@ -411,11 +411,19 @@ def place(s, pid, w, h, sw, sh, kerf):
 PANEL_COLS = ["id", "surface", "type", "width", "height", "board_mm", "x0", "y0",
               "from_sheet", "sheet_x", "sheet_y", "rotated"]
 HATFLAT_COLS = ["joint", "surface", "cut_length_mm", "qty_hat", "qty_flat", "from_stock_bar"]
+COVE_COLS = ["joint", "cut_length_mm", "from_stock_bar"]
 BOM_COLS = ["item", "size", "notes", "qty", "unit"]
 
 
 def panel_id(surface, k):
     return f"{surface[:3].upper()}-{k:02d}"
+
+
+def cove_end_trim(cfg):
+    """How far each corner cove piece stops short of the corner, for the corner cap.
+    Defaults to the leg size."""
+    cc = cfg["corner_cove"]
+    return cc["leg"] if cc.get("end_trim") is None else cc["end_trim"]
 
 
 def compute_plan(m):
@@ -452,49 +460,78 @@ def compute_plan(m):
             r.update(from_sheet="", sheet_x="", sheet_y="", rotated="")
 
     # ---- hat & flat
+    stock = hf["stock_length"]
+    clr = hf["end_clearance"]
+
+    def pack_bars(runs):
+        """Cut each (label, surface, length) run into stock-length pieces and pack the
+        pieces onto bars, first-fit decreasing. Returns (pieces, bars, bar_of)."""
+        pieces = []  # (label, surface, length)
+        for lab, surf, ln in runs:
+            ln = ln - 2 * clr
+            parts = max(1, math.ceil(ln / stock - 1e-9))
+            each = ln / parts
+            for p in range(parts):
+                pieces.append((lab + (f"/{p+1}" if parts > 1 else ""), surf, each))
+        bars = []
+        for lab, surf, ln in sorted(pieces, key=lambda p: -p[2]):
+            for b in bars:
+                if b["left"] >= ln + kerf - 0.01:
+                    b["cuts"].append((lab, ln))
+                    b["left"] -= ln + kerf
+                    break
+            else:
+                bars.append(dict(left=stock - ln - kerf, cuts=[(lab, ln)]))
+        bar_of = {}
+        for i, b in enumerate(bars, 1):
+            for lab, ln in b["cuts"]:
+                bar_of[lab] = i
+        return pieces, bars, bar_of
+
     seams = []
     for n in SURFACES:
         for k, (o, pos, a, b) in enumerate(m["surfaces"][n]["seams"], 1):
             seams.append((f"{n[:3].upper()}-J{k:02d}", n, b - a))
-    if cfg["corner_joints"]:
-        Lf = m["surfaces"]["floor"]["w"]
-        Wf = m["surfaces"]["floor"]["h"]
-        for lab, ln in (("FLR-EDGE-N", Lf), ("FLR-EDGE-S", Lf), ("FLR-EDGE-E", Wf), ("FLR-EDGE-W", Wf),
-                        ("CLG-EDGE-N", Lf), ("CLG-EDGE-S", Lf), ("CLG-EDGE-E", Wf), ("CLG-EDGE-W", Wf)):
-            seams.append((lab, "corner", ln))
-        for lab in ("VERT-NE", "VERT-NW", "VERT-SE", "VERT-SW"):
-            seams.append((lab, "corner", m["H"]))
-
-    stock = hf["stock_length"]
-    clr = hf["end_clearance"]
-    pieces = []  # (label, surface, length)
-    for lab, surf, ln in seams:
-        ln = ln - 2 * clr
-        parts = max(1, math.ceil(ln / stock - 1e-9))
-        each = ln / parts
-        for p in range(parts):
-            pieces.append((lab + (f"/{p+1}" if parts > 1 else ""), surf, each))
-    bars = []  # first-fit decreasing, per type
-    for lab, surf, ln in sorted(pieces, key=lambda p: -p[2]):
-        for b in bars:
-            if b["left"] >= ln + kerf - 0.01:
-                b["cuts"].append((lab, ln))
-                b["left"] -= ln + kerf
-                break
-        else:
-            bars.append(dict(left=stock - ln - kerf, cuts=[(lab, ln)]))
-    bar_of = {}
-    for i, b in enumerate(bars, 1):
-        for lab, ln in b["cuts"]:
-            bar_of[lab] = i
+    pieces, bars, bar_of = pack_bars(seams)
     total_hf = sum(p[2] for p in pieces)
     hatflat_rows = [[lab, surf, round(ln, 1), 1, 1, bar_of[lab]] for lab, surf, ln in pieces]
     bar_offcuts = [round(b["left"], 0) for b in bars]
+
+    # ---- corner cove: the 90 degree connector on the 12 edges, in place of hat & flat.
+    # Each edge has a pair, one piece inside and one outside, with the panels held in the
+    # gap between them and bolted through. Inside runs are the internal size, outside
+    # runs the external size.
+    cove_runs = []
+    inside_run = 0.0
+    trim = cove_end_trim(cfg)
+    t = m["t"]
+    Li, Wi, Hi = m["L"], m["W"], m["H"]
+    Le = Li + t["west"] + t["east"]
+    We = Wi + t["south"] + t["north"]
+    He = Hi + t["floor"] + t["ceiling"]
+    edges = [(f"{s}-EDGE-{d}", Li if d in "NS" else Wi, Le if d in "NS" else We)
+             for s in ("FLR", "CLG") for d in "NSEW"]
+    edges += [(f"VERT-{d}", Hi, He) for d in ("NE", "NW", "SE", "SW")]
+    for lab, inner, outer in edges:
+        # three pieces meet at every corner, where a cap goes: each piece stops short
+        # of it at both ends
+        inner, outer = max(inner - 2 * trim, 0), max(outer - 2 * trim, 0)
+        cove_runs.append((lab + "-IN", "corner", inner))
+        cove_runs.append((lab + "-OUT", "corner", outer))
+        inside_run += inner
+    cove_pieces, cove_bars, cove_bar_of = pack_bars(cove_runs)
+    total_cove = sum(p[2] for p in cove_pieces)
+    cove_rows = [[lab, round(ln, 1), cove_bar_of[lab]] for lab, _, ln in cove_pieces]
+    cove_offcuts = [round(b["left"], 0) for b in cove_bars]
+    seams += cove_runs
 
     # ---- BOM
     total_sheets = len(sheets) + full_count
     screws = math.ceil(total_hf / hf["screw_pitch"]) * 4 if hf["screw_pitch"] else 0
     sx, sy = m["sheet"]
+    # a bolt goes through the inside and outside piece together: 2 per pitch interval per edge
+    cove_screws = (math.ceil(inside_run / hf["screw_pitch"]) * 2
+                   if hf["screw_pitch"] and cove_pieces else 0)
     bom = [
         ("Hardboard panel, steel-clad both faces", f"{sx} x {sy} mm", "per surface thickness", total_sheets, "sheets"),
         ("  - used whole (full panels)", "", "", full_count, "sheets"),
@@ -503,6 +540,15 @@ def compute_plan(m):
         ("Flat section", f"{hf['flat_width']} wide", f"{stock} mm stock", len(bars), "bars"),
         ("Hat + flat total run (each)", "", "", round(total_hf / 1000, 2), "m"),
         ("Fasteners (est. 4 per pitch interval: 2 hat, 2 flat)", f"pitch {hf['screw_pitch']} mm", "", screws, "pcs"),
+    ]
+    leg = cfg["corner_cove"]["leg"]
+    bom += [
+        ("Corner cove (90 degree connector), inside + outside", f"{leg:g} x {leg:g} leg", f"{stock} mm stock",
+         len(cove_bars), "bars"),
+        ("Corner cove total run (inside + outside)", "", "", round(total_cove / 1000, 2), "m"),
+        ("Corner cap (where 3 cove pieces meet), inside + outside", "", "", 16, "pcs"),
+        ("Bolts, corner cove (est. 2 per pitch interval, through inside + outside)",
+         f"pitch {hf['screw_pitch']} mm", "", cove_screws, "pcs"),
     ]
     thickness_rows = [(n, m["board_t"][n], round(m["t"][n], 2)) for n in SURFACES]
 
@@ -526,6 +572,7 @@ def compute_plan(m):
              f"Door     : {m['door']['wall']} wall, {d['width']} x {d['height']}, offset {d['offset']}" if m["door"] else "Door     : none",
              f"Panels   : {full_count} full + {len(cut_items)} cut pieces from {len(sheets)} sheets = {total_sheets} sheets",
              f"Hat/flat : {total_hf/1000:.2f} m each, {len(bars)} x {stock} mm bars each"]
+    lines.append(f"Corner cove: {total_cove/1000:.2f} m, {len(cove_bars)} x {stock} mm bars")
     lines += [f"Warning  : {w}" for w in warnings]
 
     return dict(
@@ -534,6 +581,8 @@ def compute_plan(m):
         bar_count=len(bars), bar_offcuts=bar_offcuts, stock=stock,
         full_count=full_count, cut_count=len(cut_items), sheets_for_cuts=len(sheets),
         total_sheets=total_sheets, total_hf=total_hf, fasteners=screws, external=ext,
+        cove_rows=cove_rows, cove_bar_count=len(cove_bars), cove_offcuts=cove_offcuts,
+        total_cove=total_cove, cove_fasteners=cove_screws,
         warnings=warnings, summary_lines=lines, summary="\n".join(lines) + "\n")
 
 
@@ -575,18 +624,69 @@ def solids(m, explode=0.0):
             b = to3d(n, x0, y0, x1, y1, 0, tn)
             out.append((f"PANEL_{n.upper()}", panel_id(n, k),
                         (b[0] + sx, b[1] + sy, b[2] + sz, b[3] + sx, b[4] + sy, b[5] + sz)))
-        if hf["draw_in_3d"]:
-            for o, pos, a, b_ in s["seams"]:
-                if o == "V":
-                    hat = (pos - hw / 2, a, tn, pos + hw / 2, b_, tn + hd)
-                    flat = (pos - fw / 2, a, -ft, pos + fw / 2, b_, 0)
-                else:
-                    hat = (a, pos - hw / 2, tn, b_, pos + hw / 2, tn + hd)
-                    flat = (a, pos - fw / 2, -ft, b_, pos + fw / 2, 0)
-                for layer, r in (("HAT", hat), ("FLAT", flat)):
-                    bx = to3d(n, r[0], r[1], r[3], r[4], r[2], r[5])
-                    out.append((layer, n, (bx[0] + sx, bx[1] + sy, bx[2] + sz,
-                                           bx[3] + sx, bx[4] + sy, bx[5] + sz)))
+        for o, pos, a, b_ in s["seams"]:
+            if o == "V":
+                hat = (pos - hw / 2, a, tn, pos + hw / 2, b_, tn + hd)
+                flat = (pos - fw / 2, a, -ft, pos + fw / 2, b_, 0)
+            else:
+                hat = (a, pos - hw / 2, tn, b_, pos + hw / 2, tn + hd)
+                flat = (a, pos - fw / 2, -ft, b_, pos + fw / 2, 0)
+            for layer, r in (("HAT", hat), ("FLAT", flat)):
+                bx = to3d(n, r[0], r[1], r[3], r[4], r[2], r[5])
+                out.append((layer, n, (bx[0] + sx, bx[1] + sy, bx[2] + sz,
+                                       bx[3] + sx, bx[4] + sy, bx[5] + sz)))
+    out += cove_solids(m, explode)
+    return out
+
+
+def cove_solids(m, explode=0.0):
+    """The 90 degree corner cove as two boxes (an L section) per piece, a pair on each
+    of the 12 edges: one inside the chamber and one outside, with the panels between.
+    Each leg is labelled with, and exploded with, the surface it lies against."""
+    t, L, W, H = m["t"], m["L"], m["W"], m["H"]
+    leg = m["cfg"]["corner_cove"]["leg"]
+    trim = cove_end_trim(m["cfg"])
+    ft = m["cfg"]["hat_flat"]["flat_thickness"]
+    shift = {"floor": (0, 0, -1), "ceiling": (0, 0, 1), "north": (0, 1, 0),
+             "south": (0, -1, 0), "east": (1, 0, 0), "west": (-1, 0, 0)}
+    out = []
+
+    def edge(axis, pos, dirs, run, along, faces):
+        """pos = the two fixed coordinates, dirs = their +1/-1 directions away from the
+        panels (the way the thickness builds up), run = (start, end) along `axis`,
+        along = +1 if a leg runs along its face in the same direction (inside, towards
+        the room) or -1 if it runs back the other way (outside, over the panel),
+        faces = the surface whose face each of the two fixed coordinates belongs to."""
+        others = [i for i in range(3) if i != axis]
+        for j in (0, 1):     # leg j lies on the face perpendicular to axis others[1-j]
+            lo, hi = [0.0] * 3, [0.0] * 3
+            lo[axis], hi[axis] = run
+            for i, p, d in zip(others, pos, dirs):
+                ext, sign = (leg, along * d) if i == others[j] else (ft, d)
+                lo[i], hi[i] = sorted((p, p + sign * ext))
+            surf = faces[1 - j]
+            sh = [c * explode for c in shift[surf]]
+            out.append(("COVE", surf, tuple(c + sh[k % 3] for k, c in enumerate(lo + hi))))
+
+    # per side: (corner coordinate, direction away from the panels, surface) at each end
+    xs = {"in": ((0, 1, "west"), (L, -1, "east")), "out": ((-t["west"], -1, "west"), (L + t["east"], 1, "east"))}
+    ys = {"in": ((0, 1, "south"), (W, -1, "north")), "out": ((-t["south"], -1, "south"), (W + t["north"], 1, "north"))}
+    zs = {"in": ((0, 1, "floor"), (H, -1, "ceiling")), "out": ((-t["floor"], -1, "floor"), (H + t["ceiling"], 1, "ceiling"))}
+    runs = {"in": ((0, L), (0, W), (0, H)),
+            "out": ((-t["west"], L + t["east"]), (-t["south"], W + t["north"]),
+                    (-t["floor"], H + t["ceiling"]))}
+    # stop short of the corner caps (which are not drawn)
+    runs = {k: tuple((a + trim, b - trim) for a, b in v) for k, v in runs.items()}
+    for side, along in (("in", 1), ("out", -1)):
+        rx, ry, rz = runs[side]
+        for z, dz, sz in zs[side]:
+            for y, dy, sy in ys[side]:
+                edge(0, (y, z), (dy, dz), rx, along, (sy, sz))
+            for x, dx, sx in xs[side]:
+                edge(1, (x, z), (dx, dz), ry, along, (sx, sz))
+        for x, dx, sx in xs[side]:
+            for y, dy, sy in ys[side]:
+                edge(2, (x, y), (dx, dy), rz, along, (sx, sy))
     return out
 
 
