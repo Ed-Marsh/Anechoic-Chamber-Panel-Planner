@@ -9,7 +9,7 @@ from chamber import core, exporters
 def main(argv=None):
     ap = argparse.ArgumentParser(
         description="Anechoic chamber panel planner. Writes chamber.dxf, bom.csv, "
-                    "panel_cutlist.csv, hatflat_cutlist.csv and summary.txt.",
+                    "panel_cutlist.csv, hatflat_cutlist.csv, cove_cutlist.csv (corner cove, when enabled) and summary.txt.",
         epilog="python chamber.py --example > config.json prints a starting config.")
     ap.add_argument("config", nargs="?")
     ap.add_argument("-o", "--out", default="out")

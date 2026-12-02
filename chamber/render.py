@@ -3,7 +3,7 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 from chamber.core import box_faces, panel_id, solids
 
-HATFLAT_COLOURS = {"HAT": "#c97b1a", "FLAT": "#777777"}
+HATFLAT_COLOURS = {"HAT": "#c97b1a", "FLAT": "#777777", "COVE": "#2a9d8f"}
 SURFACE_COLOURS = {"FLOOR": "#7fb069", "CEILING": "#8ecae6", "NORTH": "#9d8df1",
                    "SOUTH": "#f4a261", "EAST": "#e9c46a", "WEST": "#e76f51"}
 

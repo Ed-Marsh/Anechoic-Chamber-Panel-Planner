@@ -36,8 +36,14 @@ def test_cli_matches_export_all(tmp_path, name):
 
 def test_export_all_writes_every_file(tmp_path):
     res = exporters.export_all(core.build(variants()["example"]), str(tmp_path / "new" / "dir"))
-    assert sorted(os.listdir(tmp_path / "new" / "dir")) == sorted(exporters.FILES.values())
+    wanted = [v for k, v in exporters.FILES.items() if k != "cove_cutlist"]
+    assert sorted(os.listdir(tmp_path / "new" / "dir")) == sorted(wanted)
     assert all(res["paths"].values())
+
+
+def test_export_all_writes_the_cove_cutlist_when_corners_are_on(tmp_path):
+    exporters.export_all(core.build(variants()["corners"]), str(tmp_path))
+    assert sorted(os.listdir(tmp_path)) == sorted(exporters.FILES.values())
 
 
 def test_preview_does_not_change_the_matplotlib_backend(tmp_path):
