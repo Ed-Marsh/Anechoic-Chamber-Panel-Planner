@@ -49,14 +49,14 @@ def test_non_object_config_is_an_error_not_a_crash():
 
 def test_missing_optional_keys_use_defaults():
     cfg = example()
-    for key in ("steel_thickness", "thickness_override", "corner_joints", "stagger", "kerf", "door"):
+    for key in ("steel_thickness", "thickness_override", "stagger", "kerf", "door"):
         del cfg[key]
     del cfg["hat_flat"]["end_clearance"]
     del cfg["hat_flat"]["screw_pitch"]
     m = core.build(cfg)
     assert m["cfg"]["stagger"] == 0.5 and m["cfg"]["kerf"] == 3
     assert m["cfg"]["hat_flat"]["flat_thickness"] == 3
-    assert m["cfg"]["hat_flat"]["draw_in_3d"] is True
+    assert m["cfg"]["corner_cove"]["leg"] == 50
     assert m["door"] is None
     assert m["t"]["floor"] == 22          # no steel, no override
 

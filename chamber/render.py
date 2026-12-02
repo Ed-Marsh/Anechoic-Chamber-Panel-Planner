@@ -3,7 +3,8 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 from chamber.core import box_faces, panel_id, solids
 
-HATFLAT_COLOURS = {"HAT": "#c97b1a", "FLAT": "#777777", "COVE": "#2a9d8f"}
+HATFLAT_COLOURS = {"HAT": "#c97b1a", "FLAT": "#777777"}
+COVE_COLOUR = "#2a9d8f"
 SURFACE_COLOURS = {"FLOOR": "#7fb069", "CEILING": "#8ecae6", "NORTH": "#9d8df1",
                    "SOUTH": "#f4a261", "EAST": "#e9c46a", "WEST": "#e76f51"}
 
@@ -13,11 +14,12 @@ def surface_of(layer, label):
     return layer.split("_")[1].lower() if layer.startswith("PANEL_") else label
 
 
-def draw_chamber(ax, m, explode=0.0, hidden=(), show_hatflat=True, merged=False, margin=None, zoom=1):
+def draw_chamber(ax, m, explode=0.0, hidden=(), show_hatflat=True, show_cove=True, merged=False, margin=None, zoom=1):
     """Draw the chamber's boxes on a 3D axes.
 
     hidden        surface names to leave out (their hat & flat go too)
     show_hatflat  False hides all hat & flat
+    show_cove     False hides all corner cove
     merged        one collection per layer instead of one per box: far quicker to
                   rotate, used by the GUI. The PNG preview keeps per-box drawing.
     margin        None keeps the preview's limits (the internal volume); a number
@@ -26,9 +28,12 @@ def draw_chamber(ax, m, explode=0.0, hidden=(), show_hatflat=True, merged=False,
     """
     shown = [(layer, b) for layer, label, b in solids(m, explode)
              if surface_of(layer, label) not in hidden
-             and (show_hatflat or layer not in HATFLAT_COLOURS)]
+             and (show_hatflat or layer not in HATFLAT_COLOURS)
+             and (show_cove or layer != "COVE")]
 
     def style(layer):
+        if layer == "COVE":
+            return COVE_COLOUR, 0.9
         c = HATFLAT_COLOURS.get(layer) or SURFACE_COLOURS[layer.split("_")[1]]
         return c, 0.9 if layer in HATFLAT_COLOURS else 0.35
 

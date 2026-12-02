@@ -36,14 +36,8 @@ def test_cli_matches_export_all(tmp_path, name):
 
 def test_export_all_writes_every_file(tmp_path):
     res = exporters.export_all(core.build(variants()["example"]), str(tmp_path / "new" / "dir"))
-    wanted = [v for k, v in exporters.FILES.items() if k != "cove_cutlist"]
-    assert sorted(os.listdir(tmp_path / "new" / "dir")) == sorted(wanted)
+    assert sorted(os.listdir(tmp_path / "new" / "dir")) == sorted(exporters.FILES.values())
     assert all(res["paths"].values())
-
-
-def test_export_all_writes_the_cove_cutlist_when_corners_are_on(tmp_path):
-    exporters.export_all(core.build(variants()["corners"]), str(tmp_path))
-    assert sorted(os.listdir(tmp_path)) == sorted(exporters.FILES.values())
 
 
 def test_preview_does_not_change_the_matplotlib_backend(tmp_path):
@@ -57,7 +51,7 @@ def test_cli_prints_the_summary_then_the_paths(tmp_path, capsys):
     cli.main([os.path.join(ROOT, "example_config.json"), "-o", str(tmp_path)])
     lines = capsys.readouterr().out.splitlines()
     assert lines[0] == "Internal : 4000 x 3000 x 2400 mm"
-    assert [ln.split(":")[0] for ln in lines[5:]] == ["DXF", "3D DXF", "3D DXF (exploded)", "Preview"]
+    assert [ln.split(":")[0] for ln in lines[6:]] == ["DXF", "3D DXF", "3D DXF (exploded)", "Preview"]
 
 
 def test_merged_3d_drawing_is_not_clipped_so_zooming_in_keeps_the_whole_chamber():

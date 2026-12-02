@@ -53,14 +53,11 @@ FORM = [
         ("hat_flat.stock_length", "Stock length", "mm", "num"),
         ("hat_flat.end_clearance", "End clearance", "mm", "num"),
         ("hat_flat.screw_pitch", "Screw pitch (0 = none)", "mm", "num"),
-        ("hat_flat.draw_in_3d", "Draw hat & flat in 3D", "", "bool"),
     ]),
     ("Corner cove (90 degree connector; stock length, thickness and fasteners as hat & flat)", [
         ("corner_cove.leg", "Leg size", "mm", "num"),
-        ("corner_cove.draw_in_3d", "Draw corner cove in 3D", "", "bool"),
     ]),
     ("Layout", [
-        ("corner_joints", "Corner cove on the 12 edges", "", "bool"),
         ("stagger", "Stagger (fraction of sheet)", "", "num"),
         ("kerf", "Saw kerf", "mm", "num"),
         ("min_panel", "Minimum panel size (0 = off)", "mm", "num"),
@@ -362,7 +359,10 @@ class ChamberApp(tk.Tk):
         self.hf_var = tk.BooleanVar(value=True)
         self.hf_check = ttk.Checkbutton(shown, text="Hat & flat", variable=self.hf_var,
                                         command=self.schedule_redraw3d)
-        self.hf_check.pack(side="left", padx=(6, 12))
+        self.hf_check.pack(side="left", padx=(6, 6))
+        self.cove_var = tk.BooleanVar(value=True)
+        ttk.Checkbutton(shown, text="Corner cove", variable=self.cove_var,
+                        command=self.schedule_redraw3d).pack(side="left", padx=(0, 12))
         self.surface_vars = {}
         for n in core.SURFACES:
             v = tk.BooleanVar(value=True)
@@ -403,7 +403,7 @@ class ChamberApp(tk.Tk):
         explode = round(self.explode_var.get())
         self.explode_label.config(text=f"{explode} mm")
         hidden = {n for n, v in self.surface_vars.items() if not v.get()}
-        render.draw_chamber(ax, self.model, explode, hidden, self.hf_var.get(),
+        render.draw_chamber(ax, self.model, explode, hidden, self.hf_var.get(), self.cove_var.get(),
                             merged=True, margin=100, zoom=self.zoom)
         ax.view_init(elev, azim)
         self.canvas3d.draw_idle()
@@ -504,10 +504,9 @@ class ChamberApp(tk.Tk):
                 ("Hat & flat run", f"{plan['total_hf'] / 1000:.2f} m each"),
                 ("Hat & flat stock", f"{plan['bar_count']} x {plan['stock']} mm bars each"),
                 ("Fasteners (est.)", plan["fasteners"])]
-        if plan["cove_rows"]:
-            rows += [("Corner cove run", f"{plan['total_cove'] / 1000:.2f} m"),
-                     ("Corner cove stock", f"{plan['cove_bar_count']} x {plan['stock']} mm bars"),
-                     ("Corner cove fasteners (est.)", plan["cove_fasteners"])]
+        rows += [("Corner cove run", f"{plan['total_cove'] / 1000:.2f} m (inside + outside)"),
+                 ("Corner cove stock", f"{plan['cove_bar_count']} x {plan['stock']} mm bars"),
+                 ("Corner cove bolts (est.)", plan["cove_fasteners"])]
         rows += [("Warning", w) for w in plan["warnings"]]
         fill_table(self.summary_tree, rows)
         fill_table(self.bom_tree, plan["bom"])
@@ -519,16 +518,13 @@ class ChamberApp(tk.Tk):
                  "Offcut per bar (mm): " + ", ".join(f"{o:g}" for o in plan["bar_offcuts"]))
         fill_table(self.cove_tree, plan["cove_rows"])
         self.cove_footer.config(
-            text=(f"Stock bars needed: {plan['cove_bar_count']} x {plan['stock']} mm\n"
-                  "Offcut per bar (mm): " + ", ".join(f"{o:g}" for o in plan["cove_offcuts"]))
-            if plan["cove_rows"] else "Corner cove is off (tick \"Corner cove on the 12 edges\").")
+            text=f"Stock bars needed (inside + outside): {plan['cove_bar_count']} x {plan['stock']} mm\n"
+                 "Offcut per bar (mm): " + ", ".join(f"{o:g}" for o in plan["cove_offcuts"]))
         # explode slider follows the config's explode_mm
         top = max(float(cfg["explode_mm"]), 1.0)
         self.explode_scale.config(to=top)
         if self.explode_var.get() > top:
             self.explode_var.set(top)
-        draws_hf = cfg["hat_flat"]["draw_in_3d"]
-        self.hf_check.state(["!disabled"] if draws_hf else ["disabled"])
         self.redraw3d()
         self.redraw2d()
 
@@ -742,7 +738,7 @@ class ChamberApp(tk.Tk):
         self.remember_folder(folder)
         files = [os.path.basename(p) for p in res["paths"].values() if p] + \
                 [exporters.FILES[k] for k in ("panel_cutlist", "hatflat_cutlist", "bom", "summary")] + \
-                ([exporters.FILES["cove_cutlist"]] if self.plan["cove_rows"] else [])
+                [exporters.FILES["cove_cutlist"]]
         self.set_status(f"Exported to {folder}")
         messagebox.showinfo(APP_NAME, f"Wrote {len(files)} files to\n{folder}")
 

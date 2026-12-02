@@ -25,7 +25,7 @@ def variants():
     c["stagger"] = 0
     out["straight"] = c
     c = copy.deepcopy(ex)
-    c["corner_joints"] = True
+    c["corner_cove"] = {"leg": 60}
     out["corners"] = c
     c = copy.deepcopy(ex)
     c.update(sheet={"length": 2400, "width": 1200}, stagger=0.33, kerf=5,

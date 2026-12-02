@@ -196,8 +196,7 @@ def export_all(m, outdir, plan=None):
     join = lambda key: os.path.join(outdir, FILES[key])
     write_panel_cutlist(plan, join("panel_cutlist"))
     write_hatflat_cutlist(plan, join("hatflat_cutlist"))
-    if plan["cove_rows"]:
-        write_cove_cutlist(plan, join("cove_cutlist"))
+    write_cove_cutlist(plan, join("cove_cutlist"))
     write_bom(plan, join("bom"))
     write_summary(plan, join("summary"))
     paths = {
