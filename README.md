@@ -157,7 +157,7 @@ Plan view: **x** runs west to east along the chamber length, **y** south to nort
 - "Hat & flat diameter" is modelled as a profile **width and depth** for the hat and a width for the flat.
 - In the 3D model the **hat sits on the outside face** and the **flat on the inside face** of each seam.
 - The door is a plain opening: no frame, lintel or threshold, and no hat & flat around its perimeter.
-- Corner cove is always part of the build. Older configs may still contain `corner_joints` or `draw_in_3d` keys; they are ignored. Corner pieces are not trimmed for each other where they meet, and the panel layout is not changed to allow for the cove.
+- Corner cove is always part of the build. Older configs may still contain `corner_joints` or `draw_in_3d` keys; they are ignored. Hat & flat seams are shortened by the cove leg size at any end that reaches the edge of a surface, so they stop short of the cove and never run into a corner. Corner pieces are not trimmed for each other where they meet, and the panel layout is not changed to allow for the cove.
 - The offcut nesting is a simple shelf-packing heuristic. It gives a workable sheet count, not a guaranteed optimum.
 - With `stagger`, a row can end in a narrow sliver depending on the dimensions. Set `min_panel` to have the ends re-cut, or check the cut list for very small pieces.
 - `min_panel` only re-cuts row and column ends. A piece made narrow by the door cut-out (the strip above a door, a thin piece beside it, or a row joint landing close to the door head) cannot be fixed that way and is listed as a warning in `summary.txt`, the GUI summary tab and the status bar. Balancing turns one full sheet into a cut piece, so the sheet count can occasionally rise.

@@ -115,3 +115,29 @@ def test_leg_must_be_positive():
     cfg["corner_cove"] = {"leg": 0}
     _, issues = core.validate_config(cfg)
     assert any(p == "corner_cove.leg" for p, _ in issues)
+
+
+def _overlap(a, b):
+    return all(min(a[i + 3], b[i + 3]) - max(a[i], b[i]) > 1e-6 for i in range(3))
+
+
+def test_hat_and_flat_stops_short_of_the_cove():
+    from helpers import variants
+    for name in ("example", "door_north", "door_west", "no_door", "straight", "corners"):
+        m = core.build(variants()[name])
+        solids = core.solids(m)
+        cove = [b for layer, _, b in solids if layer == "COVE"]
+        hf = [b for layer, _, b in solids if layer in ("HAT", "FLAT")]
+        assert not [1 for c in cove for h in hf if _overlap(c, h)], name
+
+
+def test_seams_are_shortened_only_at_the_surface_edge():
+    m = core.build(example())
+    leg = m["cfg"]["corner_cove"]["leg"]
+    south = m["surfaces"]["east"]            # no wall thickness offset on east/west walls
+    for seam in south["seams"]:
+        a, b = core.seam_span(m, "east", seam)
+        full_a, full_b = seam[2], seam[3]
+        extent = south["h"] if seam[0] == "V" else south["w"]
+        assert a == (full_a + leg if full_a <= 0.5 else full_a)
+        assert b == (full_b - leg if full_b >= extent - 0.5 else full_b)

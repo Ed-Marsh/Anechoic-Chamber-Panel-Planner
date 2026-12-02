@@ -426,6 +426,30 @@ def cove_end_trim(cfg):
     return cc["leg"] if cc.get("end_trim") is None else cc["end_trim"]
 
 
+def seam_span(m, surface, seam):
+    """(a, b) along the seam, shortened at any end that reaches the edge of the surface
+    so the hat & flat stops short of the corner cove. The cove leg lies on the inside
+    face, which starts one wall thickness in from the edge of a floor, ceiling or
+    north/south surface (they run the full external width)."""
+    o, pos, a, b = seam
+    s = m["surfaces"][surface]
+    t = m["t"]
+    # (start, end) wall thickness around the inside face, along u and along v
+    if surface in ("floor", "ceiling"):
+        off_u, off_v = (t["west"], t["east"]), (t["south"], t["north"])
+    elif surface in ("north", "south"):
+        off_u, off_v = (t["west"], t["east"]), (0, 0)
+    else:
+        off_u, off_v = (0, 0), (0, 0)
+    extent, (lo, hi) = (s["h"], off_v) if o == "V" else (s["w"], off_u)
+    leg = m["cfg"]["corner_cove"]["leg"]
+    if a <= 0.5:
+        a = lo + leg
+    if b >= extent - 0.5:
+        b = extent - hi - leg
+    return a, max(b, a)
+
+
 def compute_plan(m):
     """Cut lists, bill of materials and summary text for a built model. Pure data:
     the exporters turn it into files and the GUI into tables."""
@@ -490,7 +514,8 @@ def compute_plan(m):
 
     seams = []
     for n in SURFACES:
-        for k, (o, pos, a, b) in enumerate(m["surfaces"][n]["seams"], 1):
+        for k, seam in enumerate(m["surfaces"][n]["seams"], 1):
+            a, b = seam_span(m, n, seam)
             seams.append((f"{n[:3].upper()}-J{k:02d}", n, b - a))
     pieces, bars, bar_of = pack_bars(seams)
     total_hf = sum(p[2] for p in pieces)
@@ -624,7 +649,9 @@ def solids(m, explode=0.0):
             b = to3d(n, x0, y0, x1, y1, 0, tn)
             out.append((f"PANEL_{n.upper()}", panel_id(n, k),
                         (b[0] + sx, b[1] + sy, b[2] + sz, b[3] + sx, b[4] + sy, b[5] + sz)))
-        for o, pos, a, b_ in s["seams"]:
+        for seam in s["seams"]:
+            o, pos = seam[0], seam[1]
+            a, b_ = seam_span(m, n, seam)
             if o == "V":
                 hat = (pos - hw / 2, a, tn, pos + hw / 2, b_, tn + hd)
                 flat = (pos - fw / 2, a, -ft, pos + fw / 2, b_, 0)

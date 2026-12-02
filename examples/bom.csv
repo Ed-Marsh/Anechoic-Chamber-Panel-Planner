@@ -4,8 +4,8 @@ item,size,notes,qty,unit
   - used for cut pieces,,,18,sheets
 Hat section,50 wide x 25 deep,3000 mm stock,20,bars
 Flat section,50 wide,3000 mm stock,20,bars
-Hat + flat total run (each),,,46.72,m
-"Fasteners (est. 4 per pitch interval: 2 hat, 2 flat)",pitch 150 mm,,1248,pcs
+Hat + flat total run (each),,,44.89,m
+"Fasteners (est. 4 per pitch interval: 2 hat, 2 flat)",pitch 150 mm,,1200,pcs
 "Corner cove (90 degree connector), inside + outside",50 x 50 leg,3000 mm stock,32,bars
 Corner cove total run (inside + outside),,,73.36,m
 "Corner cap (where 3 cove pieces meet), inside + outside",,,16,pcs
