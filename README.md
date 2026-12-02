@@ -17,6 +17,8 @@ It comes in two forms that share the same code and produce identical files: a **
 
 Example output for the sample config is in [`examples/`](examples/).
 
+> **Disclaimer.** This software is provided as is, without warranty of any kind. It is a planning aid: the quantities, cut lengths and drawings it produces are estimates and may be wrong or unsuitable for your build. Check every figure against your own measurements and materials before you order or cut anything. The author accepts no responsibility or liability for errors, wasted materials, cost, delay, injury or any other loss arising from its use, or if it does not work perfectly for you.
+
 ## Features
 
 - Set the **internal** dimensions (length, width, height); external size follows from the panel thicknesses.
@@ -192,4 +194,4 @@ To build the executables on Windows: `python packaging/build_exes.py` (add `--on
 
 ## Licence
 
-Released under the [MIT Licence](LICENSE).
+Released under the [MIT Licence](LICENSE). As that licence says, the software is provided "as is", without warranty, and the author is not liable for any claim or damages arising from its use. See the disclaimer at the top of this file.
