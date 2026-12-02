@@ -35,9 +35,10 @@ def test_an_old_config_with_corner_joints_still_builds_the_same():
 def test_every_edge_has_an_inside_and_an_outside_piece_of_the_right_length():
     m, plan = plan_for(thickness_override={"floor": 30, "west": 18})
     t = m["t"]
-    want = {"FLR-EDGE-N": (m["L"], m["L"] + t["west"] + t["east"]),
-            "FLR-EDGE-E": (m["W"], m["W"] + t["south"] + t["north"]),
-            "VERT-NE": (m["H"], m["H"] + t["floor"] + t["ceiling"])}
+    trim = 2 * m["cfg"]["corner_cove"]["leg"]     # both ends stop short of the corner cap
+    want = {"FLR-EDGE-N": (m["L"] - trim, m["L"] + t["west"] + t["east"] - trim),
+            "FLR-EDGE-E": (m["W"] - trim, m["W"] + t["south"] + t["north"] - trim),
+            "VERT-NE": (m["H"] - trim, m["H"] + t["floor"] + t["ceiling"] - trim)}
     got = {}
     for r in plan["cove_rows"]:    # runs longer than the stock bar are split into parts
         got[r[0].split("/")[0]] = got.get(r[0].split("/")[0], 0) + r[1]
@@ -49,19 +50,37 @@ def test_every_edge_has_an_inside_and_an_outside_piece_of_the_right_length():
 def test_cove_run_and_bom_lines():
     m, plan = plan_for()
     t = m["t"]
-    inner = 4 * m["L"] + 4 * m["W"] + 4 * m["H"]
+    inner = 4 * m["L"] + 4 * m["W"] + 4 * m["H"] - 12 * 2 * 50
     outer = (4 * (m["L"] + t["west"] + t["east"]) + 4 * (m["W"] + t["south"] + t["north"])
-             + 4 * (m["H"] + t["floor"] + t["ceiling"]))
+             + 4 * (m["H"] + t["floor"] + t["ceiling"])) - 12 * 2 * 50
     assert abs(plan["total_cove"] - (inner + outer)) < 0.01
     bom = {r[0]: r for r in plan["bom"]}
     assert bom["Corner cove (90 degree connector), inside + outside"][3] == plan["cove_bar_count"]
     assert bom["Corner cove total run (inside + outside)"][3] == round((inner + outer) / 1000, 2)
     assert "Corner cove:" in plan["summary"]
+    assert bom["Corner cap (where 3 cove pieces meet), inside + outside"][3] == 16
+
+
+def test_end_trim_defaults_to_the_leg_and_can_be_set():
+    _, default = plan_for()
+    _, by_leg = plan_for(corner_cove={"leg": 50, "end_trim": 50})
+    _, none = plan_for(corner_cove={"leg": 50, "end_trim": 0})
+    _, more = plan_for(corner_cove={"leg": 50, "end_trim": 80})
+    assert default["total_cove"] == by_leg["total_cove"]
+    assert abs(none["total_cove"] - default["total_cove"] - 24 * 2 * 50) < 0.01
+    assert abs(default["total_cove"] - more["total_cove"] - 24 * 2 * 30) < 0.01
+
+
+def test_3d_pieces_stop_short_of_the_corners():
+    m = core.build(example())
+    xs = [b for layer, _, b in core.solids(m) if layer == "COVE" and b[4] - b[1] < 60 and b[5] - b[2] < 60]
+    inside = [b for b in xs if b[1] >= 0 and b[4] <= m["W"] and b[0] >= 0]
+    assert all(b[0] == 50 and b[3] == m["L"] - 50 for b in inside)
 
 
 def test_cove_bolts_two_per_pitch_interval_through_both_pieces():
     m, plan = plan_for()
-    inner = 4 * m["L"] + 4 * m["W"] + 4 * m["H"]
+    inner = 4 * m["L"] + 4 * m["W"] + 4 * m["H"] - 12 * 2 * 50
     assert plan["cove_fasteners"] == -(-inner // 150) * 2
 
 

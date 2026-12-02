@@ -47,7 +47,7 @@ DEFAULTS = {
         "hat_width": 50, "hat_depth": 25, "flat_width": 50, "flat_thickness": 3,
         "stock_length": 3000, "end_clearance": 0, "screw_pitch": 0,
     },
-    "corner_cove": {"leg": 50},
+    "corner_cove": {"leg": 50, "end_trim": None},   # end_trim None = the leg size
     "stagger": 0.5,
     "kerf": 3,
     "min_panel": 0,
@@ -115,6 +115,8 @@ def validate_config(raw):
             else:
                 number(f"{key}.{k}", sec.get(k), 0, strict=True)
     number("corner_cove.leg", section("corner_cove").get("leg"), 0, strict=True, label="Corner cove leg")
+    if section("corner_cove").get("end_trim") is not None:
+        number("corner_cove.end_trim", cfg["corner_cove"]["end_trim"], 0, label="Corner cove end trim")
     number("board_thickness", cfg["board_thickness"], 0, strict=True)
     number("steel_thickness", cfg["steel_thickness"], 0)
     number("stagger", cfg["stagger"], 0)
@@ -417,6 +419,13 @@ def panel_id(surface, k):
     return f"{surface[:3].upper()}-{k:02d}"
 
 
+def cove_end_trim(cfg):
+    """How far each corner cove piece stops short of the corner, for the corner cap.
+    Defaults to the leg size."""
+    cc = cfg["corner_cove"]
+    return cc["leg"] if cc.get("end_trim") is None else cc["end_trim"]
+
+
 def compute_plan(m):
     """Cut lists, bill of materials and summary text for a built model. Pure data:
     the exporters turn it into files and the GUI into tables."""
@@ -494,6 +503,7 @@ def compute_plan(m):
     # runs the external size.
     cove_runs = []
     inside_run = 0.0
+    trim = cove_end_trim(cfg)
     t = m["t"]
     Li, Wi, Hi = m["L"], m["W"], m["H"]
     Le = Li + t["west"] + t["east"]
@@ -503,6 +513,9 @@ def compute_plan(m):
              for s in ("FLR", "CLG") for d in "NSEW"]
     edges += [(f"VERT-{d}", Hi, He) for d in ("NE", "NW", "SE", "SW")]
     for lab, inner, outer in edges:
+        # three pieces meet at every corner, where a cap goes: each piece stops short
+        # of it at both ends
+        inner, outer = max(inner - 2 * trim, 0), max(outer - 2 * trim, 0)
         cove_runs.append((lab + "-IN", "corner", inner))
         cove_runs.append((lab + "-OUT", "corner", outer))
         inside_run += inner
@@ -533,6 +546,7 @@ def compute_plan(m):
         ("Corner cove (90 degree connector), inside + outside", f"{leg:g} x {leg:g} leg", f"{stock} mm stock",
          len(cove_bars), "bars"),
         ("Corner cove total run (inside + outside)", "", "", round(total_cove / 1000, 2), "m"),
+        ("Corner cap (where 3 cove pieces meet), inside + outside", "", "", 16, "pcs"),
         ("Bolts, corner cove (est. 2 per pitch interval, through inside + outside)",
          f"pitch {hf['screw_pitch']} mm", "", cove_screws, "pcs"),
     ]
@@ -631,6 +645,7 @@ def cove_solids(m, explode=0.0):
     Each leg is labelled with, and exploded with, the surface it lies against."""
     t, L, W, H = m["t"], m["L"], m["W"], m["H"]
     leg = m["cfg"]["corner_cove"]["leg"]
+    trim = cove_end_trim(m["cfg"])
     ft = m["cfg"]["hat_flat"]["flat_thickness"]
     shift = {"floor": (0, 0, -1), "ceiling": (0, 0, 1), "north": (0, 1, 0),
              "south": (0, -1, 0), "east": (1, 0, 0), "west": (-1, 0, 0)}
@@ -660,6 +675,8 @@ def cove_solids(m, explode=0.0):
     runs = {"in": ((0, L), (0, W), (0, H)),
             "out": ((-t["west"], L + t["east"]), (-t["south"], W + t["north"]),
                     (-t["floor"], H + t["ceiling"]))}
+    # stop short of the corner caps (which are not drawn)
+    runs = {k: tuple((a + trim, b - trim) for a, b in v) for k, v in runs.items()}
     for side, along in (("in", 1), ("out", -1)):
         rx, ry, rz = runs[side]
         for z, dz, sz in zs[side]:

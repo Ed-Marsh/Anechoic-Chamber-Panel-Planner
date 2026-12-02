@@ -56,6 +56,7 @@ FORM = [
     ]),
     ("Corner cove (90 degree connector; stock length, thickness and fasteners as hat & flat)", [
         ("corner_cove.leg", "Leg size", "mm", "num"),
+        ("corner_cove.end_trim", "End trim for corner cap (blank = leg size)", "mm", "opt"),
     ]),
     ("Layout", [
         ("stagger", "Stagger (fraction of sheet)", "", "num"),

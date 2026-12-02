@@ -118,7 +118,8 @@ A config that cannot be built (a door that does not fit, a negative size, ...) g
 | `hat_flat.stock_length` | Length of stock bars for hat and flat. |
 | `hat_flat.end_clearance` | Length trimmed off each end of every seam piece. |
 | `hat_flat.screw_pitch` | Fastener spacing, used for the fastener estimate. |
-| `corner_cove.leg` | Leg size of the corner cove, the 90 degree connector on the 4 floor edges, 4 ceiling edges and 4 vertical corners (default 50, both legs). Every edge takes a pair, one piece inside and one outside, with the panels held in the gap and bolted through. Inside pieces are cut to the internal size, outside pieces to the external size. Stock length, end clearance, thickness (`hat_flat.flat_thickness`) and fastener pitch are taken from `hat_flat`; bolts are estimated at 2 per pitch interval along the inside run (each bolt goes through an inside and an outside piece). |
+| `corner_cove.leg` | Leg size of the corner cove, the 90 degree connector on the 4 floor edges, 4 ceiling edges and 4 vertical corners (default 50, both legs). Every edge takes a pair, one piece inside and one outside, with the panels held in the gap and bolted through. Inside pieces are cut to the internal size, outside pieces to the external size. Three pieces meet at each of the 8 corners, where a corner cap goes (16 caps: 8 inside and 8 outside, listed in the BOM, not drawn), so every piece is cut shorter by `corner_cove.end_trim` at both ends. Stock length, end clearance, thickness (`hat_flat.flat_thickness`) and fastener pitch are taken from `hat_flat`; bolts are estimated at 2 per pitch interval along the inside run (each bolt goes through an inside and an outside piece). |
+| `corner_cove.end_trim` | How far each cove piece stops short of a corner for the corner cap (default: the leg size). |
 | `stagger` | Row offset as a fraction of sheet length. `0.5` = half-sheet running bond, `0` = straight grid. |
 | `kerf` | Saw kerf allowance used when nesting cut pieces and cutting bars. |
 | `min_panel` | Minimum piece size in mm, default `0` (off). When set, the leftover strip at the end of a row, and at the top of a surface, is not allowed to be narrower than this: the joint is moved so the end piece is exactly this size and the neighbouring panel is cut down to suit (e.g. 2440 + 387 becomes 2327 + 500 with `min_panel: 500`). Must be no more than half the shorter sheet side. Pieces still under the minimum because of the door cut-out are reported as warnings. |
@@ -127,7 +128,7 @@ A config that cannot be built (a door that does not fit, a negative size, ...) g
 | `door.width` / `door.height` | Door opening size. |
 | `explode_mm` | Distance each surface is pushed out in the exploded 3D file (default 300). Also the top of the GUI's explode slider. |
 
-Optional keys may be left out and take their defaults: `steel_thickness` 0, `thickness_override` none, `hat_flat.flat_thickness` 3, `hat_flat.end_clearance` 0, `hat_flat.screw_pitch` 0 (no fastener estimate), `corner_cove.leg` 50, `stagger` 0.5, `kerf` 3, `explode_mm` 300, `door` none.
+Optional keys may be left out and take their defaults: `steel_thickness` 0, `thickness_override` none, `hat_flat.flat_thickness` 3, `hat_flat.end_clearance` 0, `hat_flat.screw_pitch` 0 (no fastener estimate), `corner_cove.leg` 50, `corner_cove.end_trim` = leg, `stagger` 0.5, `kerf` 3, `explode_mm` 300, `door` none.
 
 ## Outputs
 
